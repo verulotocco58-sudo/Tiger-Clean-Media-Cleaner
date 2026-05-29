@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>App Info & Value - Tiger Clean</title>
+    <style>
+        :root {
+            --bg-main: #0a0b10;
+            --accent-neon: #00f2fe;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-white: #ffffff;
+            --text-gray: #8f9cae;
+            --safe-top: env(safe-area-inset-top, 20px);
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding: calc(var(--safe-top) + 15px) 20px calc(var(--safe-bottom) + 15px) 20px;
+        }
+
+        .wrapper { width: 100%; max-width: 550px; margin: 0 auto; }
+        
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .back-nav-btn { color: var(--text-gray); text-decoration: none; font-size: 14px; font-weight: 600; }
+        h1 { font-size: 22px; font-weight: 800; }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--accent-neon); text-transform: uppercase; }
+        p { color: var(--text-gray); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+        
+        .badge-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .tech-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            color: var(--accent-neon);
+            padding: 5px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="top-nav">
+        <a href="index.html" class="back-nav-btn">← Back</a>
+        <h1>Marketing & Values</h1>
+    </div>
+
+    <div class="info-card">
+        <h2>Dedication & User Value</h2>
+        <p>The principal milestone behind <strong>"Tiger Clean: Media Cleaner"</strong> is to deliver a reliable, non-intrusive utility system for mobile storage maintenance. As an ambitious beginner developer, I invest maximum concentration, continuous technical research, and significant hours into making this interface fluid, robust, and highly functional.</p>
+        <div class="badge-container">
+            <span class="tech-badge">🔒 100% Secure Architecture</span>
+            <span class="tech-badge">🔋 Device Battery Optimized</span>
+            <span class="tech-badge">📦 Zero Blob Storage</span>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h2>Transparent Business Strategy</h2>
+        <p><strong>Current Monetization:</strong> The application currently provides access completely free of charge. There are no paid modules, premium dynamic blocks, or active subscription structures built into this revision.</p>
+        <p><strong>Future Outlook:</strong> To fund ongoing enhancements and support engineering sustainability, reasonable advanced features and automated optimization toolsets are planned to be introduced via subscriptions in future upgrades. This ensures consistent maintenance while offering genuine utility to premium tiers.</p>
+    </div>
+</div>
+
+</body>
+</html>
