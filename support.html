@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Support - Tiger Clean</title>
+    <style>
+        :root {
+            --bg-main: #0a0b10;
+            --accent-neon: #00f2fe;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-white: #ffffff;
+            --text-gray: #8f9cae;
+            --safe-top: env(safe-area-inset-top, 20px);
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding: calc(var(--safe-top) + 15px) 20px calc(var(--safe-bottom) + 15px) 20px;
+        }
+
+        .wrapper { width: 100%; max-width: 550px; margin: 0 auto; }
+        
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .back-nav-btn { color: var(--text-gray); text-decoration: none; font-size: 14px; font-weight: 600; }
+        h1 { font-size: 22px; font-weight: 800; }
+
+        .support-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .mail-anchor {
+            display: inline-block;
+            margin: 25px 0;
+            padding: 16px 32px;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 14px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .mail-anchor:hover {
+            background: var(--accent-neon);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            transform: translateY(-1px);
+        }
+
+        p { color: var(--text-gray); font-size: 14px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="top-nav">
+        <a href="index.html" class="back-nav-btn">← Back</a>
+        <h1>Help Desk</h1>
+    </div>
+
+    <div class="support-card">
+        <h2 style="font-size: 18px; margin-bottom: 12px; font-weight: 700;">Facing bugs or have requests?</h2>
+        <p>I am entirely focused on establishing seamless operation and solid device stability. If you face computational crashes, indexing errors, or have interface suggestions, initiate a direct request:</p>
+        
+        <a href="mailto:verulotocco58@icloud.com" class="mail-anchor">verulotocco58@icloud.com</a>
+        
+        <p style="font-size: 12px; opacity: 0.7;">Average SLA response time: Within 24-48 business hours.</p>
+    </div>
+</div>
+
+</body>
+</html>
