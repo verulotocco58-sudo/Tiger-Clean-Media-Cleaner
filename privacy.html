@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Privacy Policy - Tiger Clean</title>
+    <style>
+        :root {
+            --bg-main: #0a0b10;
+            --accent-neon: #00f2fe;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-white: #ffffff;
+            --text-gray: #8f9cae;
+            --safe-top: env(safe-area-inset-top, 24px);
+            --safe-bottom: env(safe-area-inset-bottom, 24px);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+        
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* Внутренние отступы безопасности сверху и снизу исключают наложение челки */
+            padding: calc(var(--safe-top) + 10px) 20px calc(var(--safe-bottom) + 10px) 20px;
+        }
+
+        .wrapper { width: 100%; max-width: 550px; margin: 0 auto; }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .back-nav-btn {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .policy-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+        h2 { font-size: 16px; margin: 20px 0 8px 0; color: var(--accent-neon); text-transform: uppercase; font-weight: 700; }
+        p { color: var(--text-gray); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+
+        /* Кнопка внутри безопасной зоны, защищенная от челки/границ экрана */
+        .native-action-btn {
+            width: 100%;
+            background: var(--accent-neon);
+            color: #000000;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .native-action-btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="top-nav">
+        <a href="index.html" class="back-nav-btn">← Back</a>
+        <h1>Privacy Policy</h1>
+    </div>
+
+    <div class="policy-container">
+        <p style="color: #fff;"><strong>Last Updated: May 29, 2026</strong></p>
+        <p>This strict policy states the data management rules for the mobile software application <strong>"Tiger Clean: Media Cleaner"</strong> developed by <strong>VERULO TOCCO</strong>.</p>
+        
+        <h2>1. Zero Data Collection Architecture</h2>
+        <p>We believe in full privacy. The application does not collect, log, transmit, monitor, scrape, or process any personal user data, dynamic metrics, files, photos, or media information.</p>
+
+        <h2>2. Data Storage & Local Security</h2>
+        <p>All cleaning, evaluation, and organizational tasks are executed purely client-side (locally on your iOS device). No data is ever transmitted to remote storage, servers, or external destinations.</p>
+
+        <h2>3. Third-Party Networks</h2>
+        <p>Because the app maintains zero infrastructure databases, your device data is completely isolated and is never shared with, sold to, or reviewed by third-party corporations or analytics agencies.</p>
+    </div>
+
+    <button class="native-action-btn" onclick="triggerNativeDismiss()">Accept & Close App</button>
+</div>
+
+<script>
+    function triggerNativeDismiss() {
+        try {
+            // Отправка вызова функции в нативный контейнер iOS (Swift / WKScriptMessageHandler)
+            if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.closeHandler) {
+                window.webkit.messageHandlers.closeHandler.postMessage("closeWebView");
+            } else {
+                console.log("Webview environment not detected. Routing back to home.");
+                window.location.href = "index.html";
+            }
+        } catch(err) {
+            console.error("Bridge interface error:", err);
+            window.location.href = "index.html";
+        }
+    }
+</script>
+
+</body>
+</html>
