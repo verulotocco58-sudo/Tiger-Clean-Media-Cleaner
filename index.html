@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Verulo Tocco | Developer Hub</title>
+    <style>
+        :root {
+            --bg-main: #0a0b10;
+            --accent-neon: #00f2fe;
+            --accent-glow: rgba(0, 242, 254, 0.15);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-white: #ffffff;
+            --text-gray: #8f9cae;
+            --safe-top: env(safe-area-inset-top, 20px);
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px) 20px;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: pulseGlow 4s infinite alternate;
+        }
+
+        .dev-badge {
+            width: 84px;
+            height: 84px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 24px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #000;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .title-sub {
+            color: var(--accent-neon);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .app-showcase {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 25px;
+            width: 100%;
+            max-width: 550px;
+            margin-bottom: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .app-icon {
+            width: 56px;
+            height: 56px;
+            background: #000;
+            border: 2px solid var(--accent-neon);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .app-status {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: var(--accent-neon);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        p {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .interactive-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--card-border);
+            padding: 18px 24px;
+            border-radius: 18px;
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .interactive-link:hover {
+            background: rgba(0, 242, 254, 0.04);
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .interactive-link::after {
+            content: "➔";
+            color: var(--accent-neon);
+            transition: transform 0.2s;
+        }
+
+        .interactive-link:hover::after {
+            transform: translateX(5px);
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 50px;
+            font-size: 12px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        @keyframes pulseGlow {
+            from { filter: drop-shadow(0 0 2px rgba(0,242,254,0)); }
+            to { filter: drop-shadow(0 0 8px rgba(0,242,254,0.2)); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-section">
+    <div class="dev-badge">VT</div>
+    <h1>VERULO TOCCO</h1>
+    <div class="title-sub">iOS Software Architecture</div>
+</div>
+
+<div class="app-showcase">
+    <div class="app-header">
+        <div class="app-icon">🐯</div>
+        <div>
+            <h2 style="font-size: 19px; font-weight: 700;">Tiger Clean: Media Cleaner</h2>
+            <span class="app-status">Active Production</span>
+        </div>
+    </div>
+    <p>A smart, precision-engineered utility application developed to help users instantly scan, manage, and safely optimize local media storage by filtering redundant files.</p>
+</div>
+
+<div class="links-grid">
+    <a href="marketing.html" class="interactive-link">Marketing & Roadmap Info</a>
+    <a href="support.html" class="interactive-link">Technical Support Desk</a>
+    <a href="privacy.html" class="interactive-link">Privacy Policy</a>
+</div>
+
+<footer>
+    &copy; 2026 VERULO TOCCO. All rights reserved.<br>
+    <span style="opacity: 0.5;">Developer Account ID Contact: verulotocco58@icloud.com</span>
+</footer>
+
+</body>
+</html>
